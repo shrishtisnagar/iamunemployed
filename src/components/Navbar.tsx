@@ -68,15 +68,32 @@ export default function Navbar() {
           <div className="hidden md:flex space-x-6 font-bold text-gray-800 text-sm items-center">
             <Link href="/" className={isActive('/')}>Home</Link>
             <Link href="/yc" className={isActive('/yc')}>YC Directory</Link>
-            <Link href="/reddit" className={isActive('/reddit')}>
-               <span className="flex items-center gap-2">
-                 Reddit Live
-                 <span className="relative flex h-2 w-2">
-                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                   <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                 </span>
-               </span>
-            </Link>
+           <div className="relative group">
+            <button className="flex items-center gap-1 hover:text-[#FF5A5F] hover:cursor-pointer transition-colors py-2 font-bold">
+              Reddit
+              <ChevronDown size={16} className="transition-transform duration-200 group-hover:rotate-180" strokeWidth={3} />
+            </button>
+            <div className="absolute left-0 top-full mt-2 w-52 bg-white border-2 border-gray-900 rounded-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50 overflow-hidden">
+              <div className="flex flex-col">
+                <Link
+                  href="/reddit"
+                  className="px-4 py-3 font-bold text-sm text-gray-700 border-b-2 border-gray-100 hover:bg-[#F8F3E7] hover:text-[#FF5A5F] hover:pl-5 transition-all duration-200 flex items-center gap-2"
+                >
+                  Reddit Live
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                  </span>
+                </Link>
+                <Link
+                  href="/reddit-communities"
+                  className="px-4 py-3 font-bold text-sm text-gray-700 hover:bg-[#F8F3E7] hover:text-[#FF5A5F] hover:pl-5 transition-all duration-200"
+                >
+                  My Communities
+                </Link>
+              </div>
+            </div>
+          </div>
             <Link href="/startups" className={isActive('/startups')}>Startups DB</Link>
            <div className="relative group">
             <button className="flex items-center gap-1 hover:text-[#FF5A5F] hover:cursor-pointer transition-colors py-2 font-bold">
@@ -181,9 +198,14 @@ export default function Navbar() {
             
             <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className={`font-bold ${isActive('/')}`}>Home</Link>
             <Link href="/yc" onClick={() => setIsMobileMenuOpen(false)} className={`font-bold ${isActive('/yc')}`}>YC Directory</Link>
-            <Link href="/reddit" onClick={() => setIsMobileMenuOpen(false)} className={`font-bold ${isActive('/reddit')} flex items-center gap-2`}>
+            <div className="flex flex-col gap-2">
+              <Link href="/reddit" onClick={() => setIsMobileMenuOpen(false)} className={`font-bold ${isActive('/reddit')} flex items-center gap-2`}>
                 Reddit Live <Zap size={14} className="text-red-500 fill-current" />
-            </Link>
+              </Link>
+              <Link href="/reddit-communities" onClick={() => setIsMobileMenuOpen(false)} className={`font-bold ${isActive('/reddit-communities')} pl-3 border-l-2 border-gray-300`}>
+                My Communities
+              </Link>
+            </div>
             <Link href="/startups" onClick={() => setIsMobileMenuOpen(false)} className={`font-bold ${isActive('/startups')}`}>Startups DB</Link>
             <div className="flex flex-col">
               <button 
